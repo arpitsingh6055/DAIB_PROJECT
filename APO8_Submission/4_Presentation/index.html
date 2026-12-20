@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APO8 · When a new road opens, should the old toll plaza lower its targets?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="viewport">
+<div id="stage">
+
+  <header class="topbar">
+    <div class="brand"><div class="badge">A8</div>Kashi Toll Study <small>· Group APO8</small></div>
+    <nav class="tabs" id="tabs"></nav>
+    <div class="counter" id="counter">1 / 10</div>
+  </header>
+  <div class="dots" id="dots"></div>
+  <div class="progress" id="progress"></div>
+
+  <!-- ============ 1 · TITLE + ANSWER ============ -->
+  <section class="slide" data-section="Intro" data-title="Title and our answer">
+      <svg class="hwy" viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-20,92 C300,60 520,108 820,80 S1300,46 1620,70" fill="none" stroke="#e4e5f3" stroke-width="30" stroke-linecap="round"/>
+        <path id="lane" d="M-20,92 C300,60 520,108 820,80 S1300,46 1620,70" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="14 16" class="lane"/>
+        <g class="cars"></g>
+      </svg>
+    <div class="title-wrap v2">
+      <div>
+        <div class="pill"><span class="dot">APO8</span>Data Analytics and AI for Business · Group Project</div>
+        <h1>When a new road opens, should the old toll plaza <em>lower its targets?</em></h1>
+        <p class="lede" style="margin-top:16px;font-size:19px">Case: the Kashi toll plaza on the Delhi–Meerut Expressway, after the Delhi–Dehradun Expressway opened on 14 April 2026. Data: IHMCL monthly FASTag reports, 590 plaza-months, 12 plazas, Jan 2022 – Nov 2026.</p>
+        <div class="ans">
+          <div class="card"><div class="mini-tag">Traffic</div><div class="v" style="color:var(--red)">−6.77 lakh</div><p>crossings below our forecast in May–Oct 2026. Far outside normal forecast error.</p></div>
+          <div class="card"><div class="mini-tag">Money</div><div class="v" style="color:#b04a17">₹11.29 cr</div><p>of the ₹15.85 cr fall is cars paying less per crossing. It began in Sep 2025, before the new road.</p></div>
+          <div class="card tint"><div class="mini-tag">Decision</div><div class="v" style="color:var(--indigo)">Split it</div><p>Trim the car traffic plan on trial. Hold the revenue plan until pass settlement data is checked.</p></div>
+        </div>
+      </div>
+      <div class="card" style="padding:26px 28px">
+        <div class="k">Group APO8</div>
+        <div class="members" style="grid-template-columns:1fr">
+          <div>Jona Joseph<span>260101041</span></div>
+          <div>Priyanshi Tiwari<span>260101073</span></div>
+          <div>Tanishi Chakravarty<span>260101109</span></div>
+          <div>Siya Shukla<span>260101134</span></div>
+          <div>Keshav Gupta<span>260101047</span></div>
+          <div>Arpit Singh<span>260101113</span></div>
+          <div>Om Agarwal<span>260101140</span></div>
+        </div>
+        <div class="float" style="left:-46px;top:-58px"><div class="ic" style="background:var(--red-soft);color:var(--red)">↓</div><div><b>−11.7% crossings</b><span>Kashi, May–Oct 2026 vs 2025</span></div></div>
+        <div class="float" style="right:-22px;bottom:-30px"><div class="ic" style="background:var(--orange-soft);color:#b04a17">₹</div><div><b>−35.3% toll money</b><span>same plaza, same months</span></div></div>
+      </div>
+    </div>
+    <aside class="notes">
+      <li>Good morning. We are Group APO8. Our question: when a new expressway opens next to an old one, should the old road's toll plaza cut its traffic and revenue targets?</li>
+      <li>Our case is Kashi, on the Delhi–Meerut Expressway. The Delhi–Dehradun Expressway opened on 14 April 2026. In the six months after, Kashi had 11.7% fewer crossings but 35.3% less money. That gap is the heart of this study.</li>
+      <li>We will give you our answer first. Traffic really fell: 6.77 lakh crossings below our forecast, far more than our forecast normally misses by.</li>
+      <li>But the money is a different story. ₹11.29 crore of the ₹15.85 crore fall comes from cars paying less for each crossing, and that started in September 2025, seven months before the new road.</li>
+      <li>So our recommendation is to split the decision: trim the car traffic plan on a trial basis, and hold the revenue plan until the pass settlement data is checked. The next nine slides show how we got there.</li>
+    </aside>
+  </section>
+
+  <!-- ============ 2 · THE ROAD STORY ============ -->
+  <section class="slide dense" data-section="Problem" data-title="The road story">
+    <div class="eyebrow"><span class="n">02</span>Business problem · the setting</div>
+    <h2>On 14 April 2026 Delhi got a new expressway to Dehradun. <em>Kashi sits on the old way.</em></h2>
+    <div class="body" style="grid-template-columns:1.22fr .78fr;gap:22px">
+      <div class="card map-card">
+        <div class="mhead">
+          <div class="legend-road"><span><i style="background:var(--indigo)"></i>Old way: Delhi–Meerut Expressway + old highway north</span><span><i style="background:var(--orange)"></i>New: Delhi–Dehradun Expressway</span></div>
+          <div class="mtabs">
+            <button class="on">Our map</button>
+            <button data-src="https://maps.google.com/maps?q=Kashi%20Toll%20Plaza%2C%20Meerut&amp;z=11&amp;output=embed">Google: Kashi</button>
+            <button data-src="https://maps.google.com/maps?saddr=Delhi&amp;daddr=Dehradun&amp;output=embed">Google: route</button>
+          </div>
+        </div>
+        <div class="mbody"><div class="chart" data-chart="corridorMap"></div><iframe title="Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        <div class="mfoot"><span>Towns at their real positions; road lines simplified and plaza dots approximate. Moving dots are for illustration only. Google Maps needs internet; click "Our map" to get slide controls back.</span><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Delhi&amp;destination=Dehradun&amp;travelmode=driving" target="_blank" rel="noopener">Open in Google Maps ↗</a></div>
+      </div>
+      <div class="g" style="grid-template-rows:1fr auto;gap:18px">
+        <div class="card">
+          <div class="k">What happened, in order</div>
+          <div class="tl">
+            <div class="ev"><div class="dt">1 Apr 2022</div><p>Kashi opens as the main toll plaza of the ~90 km Delhi–Meerut Expressway, near Meerut.</p><div class="src">ANI / ThePrint</div></div>
+            <div class="ev"><div class="dt">15 Aug 2025</div><p>FASTag Annual Pass: ₹3,000 for 200 trips, private cars only.</p><div class="src">PIB</div></div>
+            <div class="ev r"><div class="dt">Sep 2025</div><p>Kashi's money per car crossing drops from ₹85 to ₹72 in one month.</p><div class="src">Our data</div></div>
+            <div class="ev"><div class="dt">Oct 2025 – Mar 2026</div><p>Kashi's crossings are still growing: <b>+5.1%</b> vs a year earlier.</p><div class="src">Our data</div></div>
+            <div class="ev o"><div class="dt">14 Apr 2026</div><p>Delhi–Dehradun Expressway opens (₹12,000 cr), via Baghpat, Baraut, Shamli and Saharanpur.</p><div class="src">PIB</div></div>
+            <div class="ev r"><div class="dt">May–Oct 2026</div><p>Kashi: <b>−11.7%</b> crossings, <b>−35.3%</b> toll money vs a year earlier.</p><div class="src">Our data</div></div>
+          </div>
+        </div>
+        <div class="card tint">
+          <div class="k">What is at stake at one plaza</div>
+          <div class="kpis" style="grid-template-columns:repeat(3,1fr);gap:10px">
+            <div class="stat"><div class="v neg">₹15.85 cr</div><div class="l">less toll money in six months (₹44.85 → ₹29.00 cr)</div></div>
+            <div class="stat"><div class="v ind">22,226</div><div class="l">crossings on a normal day (median)</div></div>
+            <div class="stat"><div class="v">87%</div><div class="l">of crossings are cars (May–Oct 2025)</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <aside class="notes">
+      <li>Before the numbers, the geography. Here is Delhi at the bottom and Dehradun at the top.</li>
+      <li>The blue line is the old way. You take the Delhi–Meerut Expressway, pass the Kashi toll plaza near Meerut, then continue north through Muzaffarnagar and Roorkee. Kashi is the main plaza on that expressway.</li>
+      <li>The orange line is the new Delhi–Dehradun Expressway. It opened on 14 April 2026 and goes up the west side through Baghpat, Shamli and Saharanpur. It never touches Kashi. So any Dehradun-bound driver who switches roads stops paying at Kashi.</li>
+      <li>The timeline on the right is the key. The new road is not the only event. In August 2025 the government launched the FASTag Annual Pass for private cars, and Kashi's money per car started falling the very next month. That is seven months before the new road.</li>
+      <li>And this is real money. Kashi alone collected ₹15.85 crore less in six months. Cars are 87% of its crossings, so whatever is happening to cars drives the result.</li>
+      <li>If anyone asks: the town dots are at their true positions, the road lines are simplified, and the Google Maps tabs show the real roads live.</li>
+    </aside>
+  </section>
+
+  <!-- ============ 2 · PROBLEM + STAKEHOLDERS + DATA ============ -->
+  <section class="slide dense" data-section="Problem" data-title="Problem, people and data">
+    <div class="eyebrow"><span class="n">03</span>Business problem · who it affects · data needed</div>
+    <h2>A new road gives drivers a choice. IHMCL must decide: <em>is the drop permanent, or is something else going on?</em></h2>
+    <div class="body cols-3" style="grid-template-columns:1.05fr .95fr 1.25fr">
+      <div class="g" style="grid-template-rows:auto 1fr">
+        <div class="card">
+          <div class="k">The decision</div>
+          <p style="font-size:15.5px;color:var(--ink-2)">For each affected plaza: <b>revise the traffic and revenue targets</b>, or first <b>investigate temporary or accounting causes</b>?</p>
+          <p style="margin-top:8px">Cut too early: lanes and staff are short when traffic returns. Cut too late: budgets stay unrealistic. Wrong cause: the wrong fix.</p>
+        </div>
+        <div class="card">
+          <div class="k">Same opening, three outcomes · May–Oct 2026 vs 2025</div>
+          <table class="t">
+            <thead><tr><th>Plaza</th><th class="r">Crossings</th><th class="r">Money</th></tr></thead>
+            <tbody>
+              <tr class="hl"><td>Kashi</td><td class="r">−11.7%</td><td class="r">−35.3%</td></tr>
+              <tr><td>Dasna</td><td class="r">−19.4%</td><td class="r">−24.5%</td></tr>
+              <tr><td>Bhojpur</td><td class="r">+11.4%</td><td class="r">−18.2%</td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:8px">One corridor-wide cut would be wrong: Bhojpur gained traffic yet lost money.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="k">Who it affects</div>
+        <div class="stack" style="gap:9px;margin-top:4px">
+          <div class="row"><span class="num">1</span><div><h3 style="margin:0">IHMCL monitoring team</h3><p>Decision owner. Flags plazas, recommends targets.</p></div></div>
+          <div class="row"><span class="num">2</span><div><h3 style="margin:0">NHAI and road planners</h3><p>Did trips move roads, or did total travel change?</p></div></div>
+          <div class="row"><span class="num">3</span><div><h3 style="margin:0">Toll operators and finance</h3><p>Cash flow, staff and lanes depend on expected receipts.</p></div></div>
+          <div class="row"><span class="num">4</span><div><h3 style="margin:0">Car drivers and commuters</h3><p>Weigh toll and fuel against time and road quality.</p></div></div>
+          <div class="row"><span class="num">5</span><div><h3 style="margin:0">Truck operators</h3><p>Higher class tolls; deadlines drive route choice.</p></div></div>
+          <div class="row"><span class="num">6</span><div><h3 style="margin:0">Towns on the other road</h3><p>More congestion if traffic shifts.</p></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="k">Data · internal and external</div>
+        <table class="t small" style="font-size:13.5px">
+          <tbody>
+            <tr><td><span class="tag have">Internal</span></td><td><b>Monthly FASTag report</b> by plaza: crossings and ₹ for 6 vehicle classes. 590 rows. <i style="color:var(--teal)">Have</i></td></tr>
+            <tr><td><span class="tag have">Internal</span></td><td><b>Annual Pass crossings</b>. Clean match in only 81 of 590 rows. <i style="color:#8a5a12">Partly</i></td></tr>
+            <tr><td><span class="tag need">Internal</span></td><td><b>Settlement ledger</b> (what pass, exempt and refunded crossings actually paid), <b>entry–exit trip counts</b>, <b>lane closure logs</b>. <i style="color:#b04a17">Need</i></td></tr>
+            <tr><td><span class="tag have">External</span></td><td><b>Opening dates</b> and <b>Annual Pass rules</b> (PIB): ₹3,000 for 200 trips, private cars only, from 15 Aug 2025. <i style="color:var(--teal)">Have</i></td></tr>
+            <tr><td><span class="tag need">External</span></td><td><b>Dated toll rate cards</b>, <b>travel time for the same trip</b> on both roads, <b>traveller survey</b>, fuel and weather. <i style="color:#b04a17">Need</i></td></tr>
+          </tbody>
+        </table>
+        <p class="source">Source: IHMCL, vehicle-class-wise monthly ETC FASTag reports, ihmcl.co.in/etc-transaction-reports. One row = one plaza in one month. A crossing is not a person or a full trip.</p>
+      </div>
+    </div>
+    <aside class="notes">
+      <li>The business problem: when a competing road opens, the old toll plaza sees fewer crossings. IHMCL's monitoring team has to decide whether to cut targets, or first check for a temporary or accounting cause.</li>
+      <li>Both mistakes cost money. Cut too early and you are short of lanes and staff when traffic comes back. Cut too late and finance plans on money that never arrives.</li>
+      <li>The small table shows why this is hard. Same opening, same expressway, three plazas, three stories. Bhojpur gained 11% traffic but lost 18% money. So one corridor-wide cut would be wrong.</li>
+      <li>In the middle are the people affected: IHMCL decides, but NHAI, operators, drivers, truckers and towns on the other road all live with the decision.</li>
+      <li>On the right is our data. Internally we have IHMCL's monthly FASTag report, 590 rows. What we do not have is the settlement ledger and trip-level data, and we will come back to why that matters. Externally we have the opening dates and the Annual Pass rules from PIB.</li>
+      <li>One point on units: a crossing is one vehicle passing one plaza. It is not a person and not a full trip.</li>
+    </aside>
+  </section>
+
+  <!-- ============ 3 · CLEAN + EXPLORE KASHI ============ -->
+  <section class="slide dense" data-section="Data" data-title="Cleaning and first look">
+    <div class="eyebrow"><span class="n">04</span>Clean the data · first look at Kashi</div>
+    <h2>Every row adds up, <em>but that does not make every row right.</em> Kashi turned from growth to decline after April 2026.</h2>
+    <div class="body" style="grid-template-columns:.9fr 1.1fr">
+      <div class="card" style="display:flex;flex-direction:column;gap:10px">
+        <div>
+          <div class="k">Checks we re-ran on all 590 rows</div>
+          <ul class="ticks">
+            <li><b>0</b> duplicate plaza-months, <b>0</b> duplicate rows, no blank keys, no negatives</li>
+            <li>Six vehicle classes add up to the total on <b>590 / 590</b> rows, for counts and for ₹</li>
+            <li>Days, per-day and ₹-per-crossing columns recompute exactly</li>
+          </ul>
+        </div>
+        <div>
+          <div class="k" style="margin-top:4px">Problems found and how we treated them</div>
+          <ul class="ticks">
+            <li class="x"><b>3 missing months</b> (Aug 2026: Arjunalli, Ghoti, Manoharpura). Left blank, never zero.</li>
+            <li class="x"><b>2 extreme rows</b>: Manoharpura Jul 2026 (−98% vs last year), Shahjahanpur Aug 2026 (−99.9%). Both switch to new barrier-free labels next month. Flagged and kept out of comparisons.</li>
+            <li class="x"><b>Pass counts</b> match one plaza-month cleanly in only <b>81</b> rows. Blank means unknown.</li>
+          </ul>
+        </div>
+        <div class="chart-card" style="flex:1;min-height:0;display:flex;flex-direction:column">
+          <div class="legend"><span><i style="background:#4f46e5"></i>Kashi</span><span><i style="background:#c9ccf8"></i>Other plazas</span><span><i style="background:#f47230"></i>Missing</span><span><i style="background:#d03b3b"></i>Extreme</span></div>
+          <div class="chart" data-chart="coverage" style="flex:1"></div>
+        </div>
+      </div>
+      <div class="card chart-card">
+        <p class="chart-title">Kashi: crossings per day, every month (Apr 2022 – Nov 2026)</p>
+        <p class="chart-sub">Per day, so short and long months compare fairly. Shaded: the six months after the opening.</p>
+        <div class="chart" data-chart="kashiDaily"></div>
+        <div class="kpis" style="margin-top:10px">
+          <div class="stat"><div class="v ind">22,226</div><div class="l">median per day over 56 months; middle half 19,892–24,795</div></div>
+          <div class="stat"><div class="v pos">+5.1%</div><div class="l">Oct 2025–Mar 2026 vs a year earlier: growing before the opening</div></div>
+          <div class="stat"><div class="v neg">−11.7%</div><div class="l">May–Oct 2026 vs a year earlier. November: −15.3%</div></div>
+        </div>
+      </div>
+    </div>
+    <aside class="notes">
+      <li>Before any analysis we re-ran every check ourselves on all 590 rows instead of trusting the cleaned file.</li>
+      <li>The basics pass: no duplicates, and the six vehicle classes add up exactly to the total on every row, for both counts and rupees.</li>
+      <li>But adding up is not the same as being right. Two rows show a 98 to 99.9% fall in a single month. Both plazas switch to new barrier-free toll labels the next month, so this looks like a reporting change, not a real collapse. We flagged them and kept them out of comparisons. We did not delete them.</li>
+      <li>Three months are missing in August 2026. We left them blank. Putting zero there would invent a traffic collapse.</li>
+      <li>On the right is Kashi's daily traffic. It normally carries about 22,000 crossings a day, with a clear yearly pattern. In the six months before the opening it was growing at 5.1%. In the six months after, it fell 11.7%, and November fell 15.3%. So the drop is real and lasting. Whether the new road caused it is what we test next.</li>
+    </aside>
+  </section>
+
+  <!-- ============ 4 · TRAFFIC VS MONEY ============ -->
+  <section class="slide dense" data-section="Insights" data-title="Traffic and money split apart">
+    <div class="eyebrow"><span class="n">05</span>Insights · traffic and money</div>
+    <h2>Traffic did turn down on the Delhi–Meerut road. But <em>fewer vehicles explain only ₹4.64 crore</em> of Kashi's ₹15.85 crore fall.</h2>
+    <div class="body" style="grid-template-columns:1.05fr .95fr;grid-template-rows:1fr 1fr">
+      <div class="card chart-card span-r2">
+        <p class="chart-title">Four openings, nine plazas: six months after vs the same months a year earlier</p>
+        <div class="legend"><span><i style="background:#4f46e5"></i>Crossings</span><span><i style="background:#f47230"></i>Toll money</span></div>
+        <div class="chart" data-chart="events"></div>
+        <p class="source">6 of 9 plazas lost crossings, 3 gained. Money and traffic often split: Bhojpur +11.4% / −18.2%, Manoharpura −11.2% / +9.6%.</p>
+      </div>
+      <div class="card chart-card">
+        <p class="chart-title">Kashi ₹ crore, May–Oct 2025 → May–Oct 2026, split into its causes</p>
+        <div class="chart" data-chart="waterfall"></div>
+      </div>
+      <div class="card chart-card">
+        <p class="chart-title">Growth vs a year earlier: six months before → after the opening</p>
+        <div class="legend"><span><i style="background:#4f46e5"></i>Delhi–Meerut plazas (shades)</span><span><i style="background:#a3a8bb"></i>Jaipur corridor, no new road then</span></div>
+        <div class="chart" data-chart="prepost"></div>
+      </div>
+    </div>
+    <aside class="notes">
+      <li>We did not want to rely on one case, so on the left we look at all four new-road openings in the data, nine existing plazas in total. Blue is crossings, orange is money.</li>
+      <li>Six plazas lost traffic, three gained. And money and traffic often go in different directions. So you cannot forecast revenue as traffic times one average toll.</li>
+      <li>Top right, we split Kashi's ₹15.85 crore fall into parts. Each bar changes one thing and holds the rest at last year's level, and the parts add up exactly. Fewer crossings cost ₹5.25 crore. A heavier vehicle mix added back ₹0.61 crore. The big bar is cars paying less per crossing: ₹11.29 crore. Each car crossing brought in ₹83 last year and ₹49 this year.</li>
+      <li>Bottom right is the traffic test. Kashi went from +5.1% growth to −11.7%; Dasna, also on Delhi–Meerut, swung by 20 points. On the Jaipur corridor, with no new road at this time, Sikandra improved. So the traffic fall lines up with the new road. But Bhojpur on the same road went up, and plaza totals cannot tell us who switched. We call this consistent with diversion, not proven diversion.</li>
+    </aside>
+  </section>
+
+  <!-- ============ 5 · THE PASS CLUE ============ -->
+  <section class="slide dense" data-section="Insights" data-title="The timing clue">
+    <div class="eyebrow"><span class="n">06</span>Insights · why does each car pay less?</div>
+    <h2>The car fall started in <em>September 2025, the month after the FASTag Annual Pass,</em> and it shows up far from the new road.</h2>
+    <div class="body" style="grid-template-columns:1.15fr .85fr;grid-template-rows:1fr 1fr">
+      <div class="card chart-card span-r2">
+        <p class="chart-title">Kashi: toll money per crossing (100 = usual level, Sep 2024 – Jul 2025)</p>
+        <div class="legend"><span><i class="line" style="background:#4f46e5"></i>Cars and jeeps</span><span><i class="line" style="background:#a3a8bb"></i>4–6 axle trucks</span></div>
+        <div class="chart" data-chart="carYield"></div>
+        <div class="kpis" style="margin-top:8px">
+          <div class="stat"><div class="v">₹85 → ₹72</div><div class="l">per car crossing, Aug → Sep 2025; about ₹42 by Oct 2026</div></div>
+          <div class="stat"><div class="v">₹292 → ₹296</div><div class="l">per truck crossing. Trucks cannot buy the Annual Pass</div></div>
+          <div class="stat"><div class="v" style="color:#b04a17">7 months</div><div class="l">before the new road opened. The road cannot be the main cause of this part</div></div>
+        </div>
+      </div>
+      <div class="card chart-card">
+        <p class="chart-title">Money per crossing, Sep 2025–Jul 2026 vs a year before</p>
+        <div class="legend"><span><i style="background:#4f46e5"></i>Cars</span><span><i style="background:#a3a8bb"></i>4–6 axle trucks</span></div>
+        <div class="chart" data-chart="network"></div>
+      </div>
+      <div class="card chart-card">
+        <p class="chart-title">More pass crossings → less money per car crossing</p>
+        <div class="chart" data-chart="passFit"></div>
+      </div>
+    </div>
+    <aside class="notes">
+      <li>This is the most important finding in our study. The left chart shows money per crossing at Kashi, for cars in blue and heavy trucks in grey, with 100 as the normal level.</li>
+      <li>Trucks stay flat. Cars hold steady until August 2025, then drop sharply in September and keep falling. What happened on 15 August 2025? The FASTag Annual Pass: ₹3,000 for 200 trips, private cars only. That is ₹15 a trip, far below a normal car toll. Trucks cannot buy it, which matches the flat grey line.</li>
+      <li>So most of the revenue fall began seven months before the new road opened. The road cannot be the main cause of that part.</li>
+      <li>A good analyst tests a clue before believing it. If the pass is the cause, the same pattern should appear on roads with no new expressway. Top right: at seven of ten plazas, money per car crossing fell 18 to 32%, while trucks rose 1 to 5%. The three exceptions have known local reasons: a newly tolled link and a tariff revision.</li>
+      <li>Bottom right: at the two plazas with a full monthly pass count, more pass use means less money per car crossing, in an almost straight line. The correlation is about minus 0.99. That is strong evidence, but it is still correlation. The settlement ledger would confirm it.</li>
+    </aside>
+  </section>
+
+  <!-- ============ 6 · SOLUTION + MODEL + METRICS ============ -->
+  <section class="slide dense" data-section="Model" data-title="Solution, model and metrics">
+    <div class="eyebrow"><span class="n">07</span>Solution design · model choice · metrics</div>
+    <h2>Describe, <em>predict what should have happened,</em> then decide. We know past outcomes, so this is supervised learning.</h2>
+    <div class="body" style="grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto 1fr">
+      <div class="card"><div class="k">Descriptive · what happened?</div><p>Year-on-year change by plaza, class and month. Split the revenue fall into traffic, mix and rate. Flag extremes and gaps.</p></div>
+      <div class="card tint"><div class="k">Predictive · what should have happened?</div><p>Forecast Kashi's next six months from data up to a cut-off. Compare with what actually came in. The gap measures “unusual”.</p></div>
+      <div class="card"><div class="k">Prescriptive · what do we do?</div><p>Flag a plaza when the gap beats every past forecast miss and the next month is still down. Send the flag to the check that can explain it.</p></div>
+      <div class="card">
+        <div class="k">Average miss in the six-month total (crossings)</div>
+        <table class="t" id="modelTable" style="font-size:13px">
+          <thead><tr><th>Method</th><th class="r">Last 6</th><th class="r">All 24</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="source">Each test: train only on months up to a cut-off, skip one month, forecast the next six. 24 cut-offs, Sep 2023 – Aug 2025.</p>
+      </div>
+      <div class="card">
+        <div class="k">Why this model</div>
+        <div class="stack" style="gap:10px">
+          <div><h3>Supervised, not clustering</h3><p>We have real monthly counts to learn from and check against. Clustering only groups plazas; it cannot give next month's number.</p></div>
+          <div><h3>Ridge regression</h3><p>Only 48 months of history. Inputs: time trend, yearly and half-yearly seasonal waves, days in the month. Ridge holds the trend back so one strong year does not push forecasts too high. Lowest miss over all 24 tests among the seven methods: 90,204 on a six-month total of about 45 lakh, roughly 2%.</p></div>
+          <div><h3>The improvement: a 50:50 blend</h3><p>Ridge tended to guess high; “same months last year” tended to guess low. Averaging them cancels part of each error, with nothing extra to tune.</p></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="k">How we score it</div>
+        <table class="t small" style="font-size:13px">
+          <tbody>
+            <tr class="hl"><td><b>Six-month miss</b><br><span style="color:var(--dim)">main metric (MAE)</span></td><td>How far off the six-month total was, in crossings or ₹ crore. Budgets and staffing are set for a period, so this is the miss a manager feels.</td></tr>
+            <tr><td><b>Bias</b></td><td>Do we usually guess high or low? High means over-budgeting; low means queues.</td></tr>
+            <tr><td><b>Monthly % miss</b><br><span style="color:var(--dim)">WAPE</span></td><td>Total monthly misses as % of actual. Lets big and small plazas be compared.</td></tr>
+            <tr><td><b>RMSE</b></td><td>Like the average miss, but one very bad month counts extra.</td></tr>
+            <tr><td><b>R²</b></td><td>How much of the up-and-down pattern we capture. Below 0 = worse than using the average.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <aside class="notes">
+      <li>Our solution has the three layers the course asks for. Descriptive tells us what happened, which is what you just saw. Predictive tells us what should have happened if nothing had changed. Prescriptive turns the gap into a rule and an action.</li>
+      <li>Because we have real past monthly counts to learn from and to check against, this is supervised learning. Clustering would group similar plazas, but it cannot give us next month's number.</li>
+      <li>We tested seven methods honestly: for each of 24 cut-off dates, a model only sees data up to that date, then forecasts six months ahead. Ridge regression had the smallest average miss over all 24 tests, about 90,000 crossings on a six-month total of around 45 lakh. That is roughly a 2% miss.</li>
+      <li>We kept it simple on purpose. With 48 months of data, a complicated model learns noise. Then one simple improvement: Ridge guessed high and last year's numbers guessed low, so we average the two.</li>
+      <li>On the right are our metrics. The main one is the six-month miss, because budgets are set for periods, not single months. We also track bias, because the direction of the error matters: guessing high means over-budgeting, guessing low means queues.</li>
+    </aside>
+  </section>
+
+  <!-- ============ 7 · RESULTS ============ -->
+  <section class="slide dense" data-section="Results" data-title="Before vs after and the opening test">
+    <div class="eyebrow"><span class="n">08</span>Evaluate and improve · before vs after</div>
+    <h2>The traffic fix holds up. After the opening, Kashi came in <em>6.77 lakh crossings below</em> a forecast that normally guesses low.</h2>
+    <div class="body" style="grid-template-columns:1.1fr .9fr;grid-template-rows:auto 1fr">
+      <div class="card">
+        <div class="k">Before vs after · 24 past tests (last 6 in brackets)</div>
+        <table class="t" style="font-size:13.5px">
+          <thead><tr><th></th><th class="r">Six-month miss</th><th class="r">Bias</th><th class="r">Monthly % miss</th><th class="r">R²</th></tr></thead>
+          <tbody>
+            <tr><td>Traffic · Ridge (before)</td><td class="r">90,204 <span style="color:var(--dim)">(1,03,078)</span></td><td class="r">+66,108</td><td class="r">6.10%</td><td class="r">0.39</td></tr>
+            <tr class="hl"><td>Traffic · 50:50 blend (after)</td><td class="r">81,975 <span style="color:var(--dim)">(59,272)</span></td><td class="r">−80,991</td><td class="r">4.30%</td><td class="r">0.71</td></tr>
+            <tr><td>Revenue · last year (before)</td><td class="r">₹3.76 cr <span style="color:var(--dim)">(₹4.83)</span></td><td class="r">−₹1.35 cr</td><td class="r">8.83%</td><td class="r">0.28</td></tr>
+            <tr class="hl"><td>Revenue · blend × latest ₹/crossing</td><td class="r">₹2.38 cr <span style="color:var(--red)">(₹6.04)</span></td><td class="r">+₹0.85 cr</td><td class="r">7.83%</td><td class="r">0.37</td></tr>
+          </tbody>
+        </table>
+        <p class="source">Traffic miss −9.1% over 24 tests, −42.5% over the last 6. Revenue miss −36.7% over 24 tests but 25.2% <b>worse</b> over the last 6: those tests run across the Sep 2025 pass break, and the method assumes today's ₹ per crossing holds.</p>
+      </div>
+      <div class="card chart-card span-r2">
+        <p class="chart-title">Kashi, May–Oct 2026: forecasts using data up to Mar 2026 vs actual</p>
+        <div class="legend"><span><i style="background:#d03b3b"></i>Actual</span><span><i style="background:#4f46e5"></i>Blend</span><span><i style="background:#a3a8bb"></i>Ridge</span><span><i style="background:#00a884"></i>Same month last year</span></div>
+        <div class="chart" data-chart="opening"></div>
+        <div class="kpis" style="margin-top:8px">
+          <div class="stat"><div class="v">45.46 L</div><div class="l">blend forecast for the six months (Ridge 47.10 L)</div></div>
+          <div class="stat"><div class="v neg">38.69 L</div><div class="l">actual crossings, May–Oct 2026</div></div>
+          <div class="stat"><div class="v neg">≈89×</div><div class="l">the blend's largest past over-forecast (7,643). Not normal error</div></div>
+        </div>
+      </div>
+      <div class="card chart-card">
+        <p class="chart-title">Our stress test: how far off each past six-month forecast was</p>
+        <div class="legend"><span><i style="background:#a3a8bb"></i>Ridge</span><span><i style="background:#4f46e5"></i>50:50 blend</span><span style="color:var(--dim)">above 0 = too high, below 0 = too low</span></div>
+        <div class="chart" data-chart="windows"></div>
+        <div class="facts">
+          <div class="w"><b>vs Ridge: coin toss</b>Won 13 of 24. A fair coin gives a split this uneven 84% of the time. Gain not proven.</div>
+          <div class="g2"><b>vs last year: clear</b>Smaller miss in all 24 of 24 tests.</div>
+          <div class="i"><b>Almost always low</b>Too high in only 3 of 24 tests, by at most 7,643.</div>
+        </div>
+      </div>
+    </div>
+    <aside class="notes">
+      <li>This is the before and after the guidelines ask for. For traffic, the blend cut the average six-month miss from about 90,000 to 82,000 crossings, and on the last six tests by 42%. The monthly percentage miss fell from 6.1% to 4.3%.</li>
+      <li>For revenue, our new method cut the miss by 37% over 24 tests, but got 25% worse in the last six. Those six tests run straight across the September 2025 pass break. The method assumes today's money per crossing holds, and after the pass it kept falling. So we did not just improve a number; we found when and why the improvement stops working.</li>
+      <li>Before claiming the blend is better, we checked if it could be luck. Against Ridge it won 13 of 24. A fair coin does that often, so we do not claim it beats Ridge. Against last year's numbers it won all 24.</li>
+      <li>And the blend almost always guesses low: too high in only 3 of 24 tests, by at most 7,643 crossings.</li>
+      <li>Now the real test, on the right. With data only up to March 2026, the blend expected 45.46 lakh crossings for May to October. Actual was 38.69 lakh. That gap of 6.77 lakh is about 89 times the largest past over-forecast. This is not normal error. Something changed.</li>
+    </aside>
+  </section>
+
+  <!-- ============ 8 · ACTION + VALUE + KPIs ============ -->
+  <section class="slide dense" data-section="Action" data-title="Recommendation, value and KPIs">
+    <div class="eyebrow"><span class="n">09</span>Prescriptive · value · KPIs</div>
+    <h2>Treat traffic and money as <em>two separate problems,</em> and measure both.</h2>
+    <div class="body" style="grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr">
+      <div class="card">
+        <div class="k">What management should do</div>
+        <div class="stack" style="gap:9px">
+          <div class="row"><span class="num">1</span><div><h3 style="margin:0">Traffic: trial cut, run side by side</h3><p>Use the blend for Kashi's car traffic plan for six months next to the current plan. Cars are 96% of the fall, so review car lanes and staff first.</p></div></div>
+          <div class="row"><span class="num">2</span><div><h3 style="margin:0">Revenue: do not cut yet</h3><p>Keep “same months last year” as the benchmark. Do not book the ₹15.85 cr fall as lost to the new road.</p></div></div>
+          <div class="row"><span class="num">3</span><div><h3 style="margin:0">Get the pass settlement data</h3><p>To explain Kashi's car fall fully, about <b>55%</b> of car crossings would need to be on the pass. Matched records show 3.3% (Jul) and 6.5% (Sep 2026); Ganeshpur on the new road reports 42–50%. Kashi's pass records look incomplete, or there is a second cause.</p></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="k">Value for each stakeholder</div>
+        <table class="t small" style="font-size:13.5px">
+          <tbody>
+            <tr><td><b>Customers</b><br><span style="color:var(--dim)">drivers, truckers</span></td><td>Lanes and staff planned on real traffic: shorter queues. Wrong charges fixed if settlement errors are found.</td></tr>
+            <tr><td><b>Company</b><br><span style="color:var(--dim)">IHMCL, NHAI</span></td><td>Budgets that match reality; no ₹15.85 cr write-down blamed on the wrong cause; one monthly flag rule for all plazas.</td></tr>
+            <tr><td><b>Partners</b><br><span style="color:var(--dim)">operators, finance</span></td><td>Traffic and money forecast separately, exactly where the old approach broke.</td></tr>
+            <tr><td><b>Public</b><br><span style="color:var(--dim)">planners, towns</span></td><td>Evidence on whether trips moved roads before money is spent on capacity.</td></tr>
+          </tbody>
+        </table>
+        <p class="source">No savings are claimed until measured against the current plan, net of the pilot's own cost.</p>
+      </div>
+      <div class="card span-2">
+        <div class="k">KPIs to track success · targets are pilot proposals, not yet approved by any stakeholder</div>
+        <table class="t small" style="font-size:13.5px">
+          <thead><tr><th>KPI</th><th>Calculation</th><th class="r">Baseline today</th><th>Target</th><th>Owner · frequency</th></tr></thead>
+          <tbody>
+            <tr><td><b>Traffic forecast miss</b></td><td>Average six-month miss, latest 6 forecasts</td><td class="r">Blend 59,272 vs growth method 93,983</td><td>At least 10% below the simple growth method</td><td>Analytics · monthly</td></tr>
+            <tr><td><b>Revenue forecast % miss</b></td><td>Monthly ₹ misses ÷ actual ₹, latest 6 forecasts</td><td class="r">Last-year method 12.99%</td><td>At least 10% lower (≤ 11.69%); no method meets it yet</td><td>Finance · monthly</td></tr>
+            <tr><td><b>Pass record coverage</b></td><td>Kashi months with one clean pass match ÷ months needed</td><td class="r">2 of 6 (33%)</td><td>6 of 6 before blaming any gap on the pass</td><td>Data owner · monthly</td></tr>
+            <tr><td><b>Flags closed on time</b></td><td>Flags with a first finding in 10 working days ÷ flags due</td><td class="r">No log yet</td><td>90% each quarter</td><td>Plaza operations · quarterly</td></tr>
+            <tr><td><b>Trip-level coverage</b></td><td>Sampled trips with start, end, class and road ÷ trips sampled</td><td class="r">None yet</td><td>90% on both roads before publishing route shares</td><td>Corridor analyst · each survey</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <aside class="notes">
+      <li>Our recommendation treats traffic and money as two separate problems.</li>
+      <li>On traffic: run the blend for Kashi's car traffic plan for six months, side by side with the current plan, before committing. Cars are 96% of the fall, so that is where to look at lanes and staff.</li>
+      <li>On money: do not cut the revenue plan, and do not book the ₹15.85 crore as lost to the new road.</li>
+      <li>And get the pass settlement data. A quick check: to explain Kashi's whole car fall, about 55% of car crossings would need to be on the pass. Kashi's matched records show only 3 to 6%, but Ganeshpur, a plaza on the new road, reports 42 to 50%. So either Kashi's pass records are incomplete, or there is a second cause. Finance needs that answer before acting.</li>
+      <li>The value: shorter queues for drivers, realistic budgets for IHMCL, separate forecasts for operators, and real evidence for planners. We do not claim any savings until they are measured against the current plan.</li>
+      <li>Finally, five KPIs, each with a baseline from our data, a target and an owner. A model only earns its place if it beats a free, simple method by at least 10%. For traffic the blend does that today; for revenue nothing does yet, which is why we say hold the revenue plan.</li>
+    </aside>
+  </section>
+
+  <!-- ============ 9 · CRISP-DM + CONCLUSION ============ -->
+  <section class="slide dense" data-section="Wrap-up" data-title="CRISP-DM and conclusion">
+    <div class="eyebrow"><span class="n">10</span>CRISP-DM · conclusion</div>
+    <h2>The hardest stage was <em>data preparation.</em> The new road took some cars; the Annual Pass took most of the money.</h2>
+    <div class="crisp" style="margin-top:18px">
+      <div class="card"><div class="st">1 · Business</div><h3>Revise or investigate?</h3><p>Decision, owner, stakeholders.</p></div>
+      <div class="card"><div class="st">2 · Data</div><h3>590 plaza-months</h3><p>12 plazas, 6 classes, 4 openings.</p></div>
+      <div class="card hard"><div class="st" style="color:#b04a17">3 · Preparation · hardest</div><h3>A fair comparison</h3><p>81/590 clean pass rows; 2 extreme rows passed every sum check; 0 trip-level records.</p></div>
+      <div class="card"><div class="st">4 · Modelling</div><h3>7 methods + blend</h3><p>Supervised regression, 24 honest tests.</p></div>
+      <div class="card"><div class="st">5 · Evaluation</div><h3>Miss, bias, % miss</h3><p>Plus the coin-toss check and the opening test.</p></div>
+      <div class="card"><div class="st">6 · Deployment</div><h3>Pilot, not live</h3><p>Side-by-side forecast, monthly flag rule, KPI review.</p></div>
+    </div>
+    <div class="body cols-3" style="margin-top:16px">
+      <div class="card good">
+        <span class="tag fact">What we know</span>
+        <ul class="plain" style="margin-top:10px">
+          <li>Kashi crossings: +5.1% before the opening, −11.7% after</li>
+          <li>6.77 lakh below forecast, about 89× the largest past over-forecast</li>
+          <li>₹11.29 cr of the ₹15.85 cr fall is cars paying less per crossing</li>
+          <li>That started Sep 2025, and shows at 7 of 10 plazas</li>
+        </ul>
+      </div>
+      <div class="card tint">
+        <span class="tag read">What we think</span>
+        <ul class="plain" style="margin-top:10px">
+          <li>Some Kashi car traffic moved to the new road</li>
+          <li>The FASTag Annual Pass is the main reason car money per crossing fell</li>
+          <li>The blend is a sound traffic forecast, not proven better than Ridge</li>
+        </ul>
+      </div>
+      <div class="card warn">
+        <span class="tag open">What we still need</span>
+        <ul class="plain" style="margin-top:10px">
+          <li>Pass settlement ledger for Kashi</li>
+          <li>Entry–exit trip counts on both roads</li>
+          <li>Dated toll rate cards</li>
+          <li>Fresh months to test the frozen forecast</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px;flex:none;background:var(--night);border-color:var(--night);padding:16px 22px"><p style="color:#e9ebf7;font-size:18px;margin:0">For management: <b style="color:#fff">trim the car traffic plan on trial; hold the revenue plan until the pass settlement data is in.</b> Plan for the road and the pass separately.</p></div>
+    <aside class="notes">
+      <li>Here is how our work maps to CRISP-DM. The hardest stage was data preparation, and we can show it with numbers.</li>
+      <li>Only 81 of 590 rows have a clean pass match, and at Kashi only two of the six months that matter. Two rows collapsed by 98% or more and still passed every sum check; only a year-on-year comparison caught them. And we have no trip-level data, so we cannot separate a switched trip from a new or lost one. Better modelling cannot fix that. Better data can.</li>
+      <li>To conclude. What we know: Kashi traffic turned from growth to decline after the opening, far beyond normal forecast error, and most of the lost money is cars paying less per crossing, a change that started seven months earlier across the network.</li>
+      <li>What we think: some traffic moved to the new road, and the Annual Pass explains most of the money. And we say honestly that our blend is a sound forecast, not a proven winner over Ridge.</li>
+      <li>What we need: the settlement ledger, trip data and fresh months.</li>
+      <li>One line for management: trim the car traffic plan on trial, and hold the revenue plan until the pass data is in. The new road took some cars; the Annual Pass took most of the money. Thank you, we are happy to take questions.</li>
+    </aside>
+  </section>
+
+</div>
+</div>
+
+<div id="tip"></div>
+<div id="notes"><h4><span id="notesTitle">Speaking points</span><span>N to hide</span></h4><ul id="notesBody"></ul></div>
+<div id="hint">Scroll or <kbd>←</kbd><kbd>→</kbd> to move · <kbd>N</kbd> speaking points · <kbd>F</kbd> full screen</div>
+
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

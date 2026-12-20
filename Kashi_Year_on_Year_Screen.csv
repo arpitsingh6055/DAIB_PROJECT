@@ -1,0 +1,20 @@
+plaza,month,transactions,days,transactions_per_day,comparison_month,prior_year_transactions,prior_year_days,prior_year_transactions_per_day,yoy_change_pct,source_label,review,totals_method,screen_result
+bhandaraj,2024-02,137756,29,4750.206896551724,2023-02,41901.0,28.0,1496.4642857142858,228.765,Bhandaraj Fee Plaza Dausa Jaipur,False,reconciled,priority_2_increase_100pct_or_more
+bhandaraj,2025-08,50444,31,1627.225806451613,2024-08,148556.0,31.0,4792.129032258064,-66.044,Bhandaraj Fee Plaza Dausa Jaipur,False,reconciled,priority_2_decline_50_to_80pct
+bhandaraj,2025-09,45240,30,1508.0,2024-09,142867.0,30.0,4762.233333333334,-68.334,Bhandaraj Fee Plaza Dausa Jaipur,False,reconciled,priority_2_decline_50_to_80pct
+bhandaraj,2025-10,54531,31,1759.0645161290322,2024-10,147262.0,31.0,4750.387096774193,-62.97,Bhandaraj Fee Plaza Dausa Jaipur,False,reconciled,priority_2_decline_50_to_80pct
+bhandaraj,2025-11,60595,30,2019.8333333333333,2024-11,166223.0,30.0,5540.766666666666,-63.546,Bhandaraj Fee Plaza Dausa Jaipur,False,reconciled,priority_2_decline_50_to_80pct
+bhandaraj,2025-12,63721,31,2055.516129032258,2024-12,172097.0,31.0,5551.5161290322585,-62.974,Bhandaraj Fee Plaza Dausa Jaipur,False,reconciled,priority_2_decline_50_to_80pct
+bhandaraj,2026-01,65195,31,2103.064516129032,2025-01,158457.0,31.0,5111.5161290322585,-58.856,Bhandaraj Fee Plaza Dausa Jaipur,False,reconciled,priority_2_decline_50_to_80pct
+bhandaraj,2026-02,62441,28,2230.035714285714,2025-02,156702.0,28.0,5596.5,-60.153,Bhandaraj Fee Plaza Dausa Jaipur,False,reconciled,priority_2_decline_50_to_80pct
+bhandaraj,2026-03,66588,31,2148.0,2025-03,157784.0,31.0,5089.806451612903,-57.798,Bhandaraj Fee Plaza Dausa Jaipur,False,reconciled,priority_2_decline_50_to_80pct
+bhandaraj,2026-04,65996,30,2199.866666666667,2025-04,154029.0,30.0,5134.3,-57.154,Bhandaraj Fee Plaza Dausa Jaipur,False,reconciled,priority_2_decline_50_to_80pct
+bhandaraj,2026-05,59856,31,1930.8387096774193,2025-05,146559.0,31.0,4727.709677419355,-59.159,Bhandaraj Fee Plaza Dausa Jaipur,False,reconciled,priority_2_decline_50_to_80pct
+bhandaraj,2026-06,59765,30,1992.1666666666667,2025-06,148570.0,30.0,4952.333333333333,-59.773,Bhandaraj Fee Plaza Dausa Jaipur,False,reconciled,priority_2_decline_50_to_80pct
+bhojpur,2023-06,90794,30,3026.4666666666667,2022-06,342246.0,30.0,11408.2,-73.471,Bhojpur Plaza DME KM 4570 Ghaziabad Delhi,False,reconciled,priority_2_decline_50_to_80pct
+bhojpur,2023-07,68316,31,2203.7419354838707,2022-07,205974.0,31.0,6644.322580645161,-66.833,Bhojpur Plaza DME KM 4570 Ghaziabad Delhi,False,reconciled,priority_2_decline_50_to_80pct
+bhojpur,2023-08,78542,31,2533.6129032258063,2022-08,225808.0,31.0,7284.129032258064,-65.217,Bhojpur Plaza DME KM 4570 Ghaziabad Delhi,False,reconciled,priority_2_decline_50_to_80pct
+dasna,2023-04,87057,30,2901.9,2022-04,194403.0,30.0,6480.1,-55.218,Dasna Plaza DME KM 2760 Ghaziabad Delhi,False,reconciled,priority_2_decline_50_to_80pct
+dasna,2023-05,155459,31,5014.806451612903,2022-05,429956.0,31.0,13869.548387096775,-63.843,Dasna Plaza DME KM 2760 Ghaziabad Delhi,False,reconciled,priority_2_decline_50_to_80pct
+manoharpura,2026-07,14496,31,467.61290322580646,2025-07,722552.0,31.0,23308.129032258064,-97.994,Manoharpura Toll plaza Jaipur Jaipur,False,reconciled,priority_1_decline_80pct_or_more
+shahjahanpur,2026-08,697,31,22.483870967741936,2025-08,759118.0,31.0,24487.677419354837,-99.908,Shahjahanpur Toll Plaza Jaipur Jaipur,False,reconciled,priority_1_decline_80pct_or_more

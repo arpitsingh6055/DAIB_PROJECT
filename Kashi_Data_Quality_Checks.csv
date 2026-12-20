@@ -1,0 +1,21 @@
+check,result,status,interpretation
+Rows in cleaned panel,590,PASS,Expected 590 retained plaza-month observations in supplied panel.
+Plaza count,12,PASS,12 standardised plaza identifiers.
+Missing required fields,0,PASS,"Checks identity, key numeric and source URL fields used in this audit."
+Duplicate plaza-month keys,0,PASS,Composite key must be unique.
+Exact duplicate rows,0,PASS,Exact row duplicates.
+Missing source URLs,0,PASS,Every retained observation should have a source URL.
+Missing archive-member metadata,252,REVIEW,"Report URL exists, but member-level lineage is missing for these rows."
+Negative transaction / rupee values,0,PASS,Counts and rupee amounts should not be negative in this panel.
+Invalid day counts,0,PASS,Days must be between 1 and 31.
+Calendar-day mismatches,0,PASS,Compare days field with calendar days in each month.
+Class transaction sum mismatches,0,PASS,All six-class transaction sums should equal monthly transactions.
+Class rupee sum mismatches,0,PASS,All six-class rupee sums should equal monthly rupees.
+Daily-rate formula mismatches,0,PASS,daily = transactions / days.
+Receipts-per-transaction formula mismatches,0,PASS,per_txn = rupees / transactions.
+Rows marked for manual review,0,REVIEW,All rows are False despite severe year-on-year drops in the automated screen.
+Blank pass counts,509,REVIEW,Blank pass_count is not interpreted as zero.
+Internally missing plaza-months,3,REVIEW,Only gaps between each plaza first and last observed month are counted.
+Year-on-year declines of 80% or more,2,REVIEW,"Priority investigation threshold, not automatic data-error classification."
+Year-on-year declines of 50% to 80%,16,REVIEW,Clustered / sustained movements require context.
+Year-on-year increases of 100% or more,1,REVIEW,Large increase screen; investigate denominator and scope changes.
